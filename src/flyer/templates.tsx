@@ -115,8 +115,10 @@ export function SpotlightFlyer({ d }: { d: FlyerData }) {
         <div style={flex({ marginTop: 22, justifyContent: "space-between" })}>
           {d.tiles.slice(0, 4).map((t, i) => (
             <div key={i} style={flex({ flexDirection: "column", flex: 1, paddingLeft: i ? 14 : 0, borderLeft: i ? `1px solid ${p.line}` : "none" })}>
-              <div style={{ fontFamily: F.display, fontSize: fitSize(t.value, RW / 4 - 20, 66, 34), lineHeight: 1.05, color: i === 2 || i === 3 ? p.hi : p.text }}>{t.value}</div>
-              <div style={{ fontFamily: F.head, fontWeight: 600, fontSize: 14, letterSpacing: 3, color: p.dim, textTransform: "uppercase" }}>{t.label}</div>
+              <div style={flex({ height: 72, alignItems: "flex-end" })}>
+                <div style={{ fontFamily: F.display, fontSize: fitSize(t.value, RW / 4 - 20, 66, 34), lineHeight: 1.05, color: i === 2 || i === 3 ? p.hi : p.text }}>{t.value}</div>
+              </div>
+              <div style={{ fontFamily: F.head, fontWeight: 600, fontSize: 14, letterSpacing: 3, color: p.dim, textTransform: "uppercase", marginTop: 4 }}>{t.label}</div>
             </div>
           ))}
         </div>

@@ -277,11 +277,11 @@ export function Studio() {
                   <summary>Competitions &amp; stat sheet</summary>
                   <div className="body">
                     <label className="field"><span>By competition: comp, apps, goals, assists, rating</span>
-                      <textarea className="textarea" defaultValue={toLines(flyer.compRows, (r) => [r.comp, r.apps, r.goals, r.assists, r.rating])} key={`c-${flyer.player.id}`}
+                      <textarea className="textarea" defaultValue={toLines(flyer.compRows, (r) => [r.comp, r.apps, r.goals, r.assists, r.rating])} key={`c-${JSON.stringify(flyer.compRows)}`}
                         onBlur={(e) => patch({ compRows: fromLines(e.target.value).slice(0, 6).map((r) => ({ comp: r[0] ?? "", apps: Number(r[1]) || 0, goals: Number(r[2]) || 0, assists: Number(r[3]) || 0, rating: (r[4] ?? "–").slice(0, 6) })) })} />
                     </label>
                     <label className="field"><span>Stat sheet: label, value (up to 12 lines)</span>
-                      <textarea className="textarea" rows={8} defaultValue={toLines(flyer.sheet, (r) => [r.label, r.value])} key={`s-${flyer.player.id}`}
+                      <textarea className="textarea" rows={8} defaultValue={toLines(flyer.sheet, (r) => [r.label, r.value])} key={`s-${JSON.stringify(flyer.sheet)}`}
                         onBlur={(e) => patch({ sheet: fromLines(e.target.value).slice(0, 12).map((r) => ({ label: r[0] ?? "", value: r.slice(1).join(", ") })) })} />
                     </label>
                   </div>
@@ -299,7 +299,7 @@ export function Studio() {
                           <input className="input" aria-label="Team" value={l.team} maxLength={40} onChange={(e) => patch({ lineups: flyer.lineups.map((x, j) => (j === i ? { ...x, team: e.target.value } : x)) as FlyerData["lineups"] })} />
                           <input className="input" aria-label="Formation" value={l.formation} maxLength={12} onChange={(e) => patch({ lineups: flyer.lineups.map((x, j) => (j === i ? { ...x, formation: e.target.value } : x)) as FlyerData["lineups"] })} />
                         </div>
-                        <textarea className="textarea" aria-label={`${l.team} XI (one name per line or comma separated)`} defaultValue={l.players.join(", ")} key={`l-${i}-${flyer.fixture.id}`}
+                        <textarea className="textarea" aria-label={`${l.team} XI (one name per line or comma separated)`} defaultValue={l.players.join(", ")} key={`l-${i}-${l.players.join("|")}`}
                           onBlur={(e) => patch({ lineups: flyer.lineups.map((x, j) => (j === i ? { ...x, players: e.target.value.split(/[,\n]/).map((s) => s.trim()).filter(Boolean).slice(0, 11) } : x)) as FlyerData["lineups"] })} />
                       </div>
                     ))}
