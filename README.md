@@ -4,7 +4,7 @@
 
 <h1 align="center">GoonerGraphics Studio</h1>
 
-<p align="center"><strong>One-click matchday flyers for r/Gunners.</strong></p>
+<p align="center"><strong>One-click matchday flyers for Gooners.</strong></p>
 
 <p align="center">Pick a fixture, pick a player, hit <strong>Generate flyer</strong>. Out comes a 1080×1350 graphic for Reddit and socials, a print-ready A4 PDF, and a permanent link in the community archive. Live fixtures and stats come from API-Football. Player photos come from Wikimedia Commons, with the credit printed on the flyer. The whole thing renders on the server with Satori.</p>
 
